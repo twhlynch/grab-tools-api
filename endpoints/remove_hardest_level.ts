@@ -20,7 +20,7 @@ export const remove_hardest_level: Endpoint = async (params, env) => {
 
 	const { title, position, creators } = result;
 
-	const content = `Removed **[${title}](${VIEWER_URL}${level_id})** by *${creators}* from ${position}`;
+	const content = `Removed **[${title}](<${VIEWER_URL}${level_id}>)** by *${creators}* from ${position}`;
 	await send_discord_message(
 		{ channel_id: HARDEST_PEOPLE_CHANNEL, content },
 		env,

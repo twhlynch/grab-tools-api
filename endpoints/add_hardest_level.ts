@@ -26,7 +26,7 @@ export const add_hardest_level: Endpoint = async (params, env) => {
 	const title = level_details.title ?? '';
 	const creators = level_details.creators?.join(', ') ?? '';
 
-	const content = `Set **[${title}](${VIEWER_URL}${level_id})** by *${creators}* to position **${position}**`;
+	const content = `Set **[${title}](<${VIEWER_URL}${level_id}>)** by *${creators}* to position **${position}**`;
 	await send_discord_message(
 		{ channel_id: HARDEST_PEOPLE_CHANNEL, content },
 		env,
